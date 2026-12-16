@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy | AccountingApp (المحاسب)</title>
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.75;max-width:860px;margin:0 auto;padding:24px 18px;color:#1d2433;background:#fafbfd}
+h1{font-size:1.7rem;margin:.2em 0}h2{font-size:1.2rem;margin-top:1.6em;border-bottom:1px solid #dde3ee;padding-bottom:.2em}
+section{background:#fff;border:1px solid #e3e8f2;border-radius:12px;padding:6px 20px 18px;margin:18px 0}
+.ar{direction:rtl;text-align:right}.en{direction:ltr;text-align:left}
+nav a{margin:0 10px 0 0;color:#1a56c7;text-decoration:none}nav{margin:10px 0 18px}
+img.logo{width:72px;height:72px;border-radius:16px;vertical-align:middle}
+footer{color:#667;font-size:.9rem;margin-top:30px}li{margin:.25em 0}
+</style>
+</head>
+<body>
+<header><img class="logo" src="logo.png" alt="AccountingApp logo"> <strong>AccountingApp — المحاسب</strong></header>
+<nav><a href="index.html">Home / الرئيسية</a><a href="privacy-policy.html">Privacy Policy / سياسة الخصوصية</a><a href="terms-of-service.html">Terms of Service / شروط الاستخدام</a></nav>
+<section class="en" lang="en"><h1>Privacy Policy</h1>
+<p><em>Last updated: December 15, 2026</em></p>
+<p>This Privacy Policy explains how <strong>AccountingApp</strong> (Arabic name: <em>المحاسب</em>, the "App") handles information. The App is developed and maintained by an individual developer (the "Ali Altayyeb"). Contact: <a href="mailto: ali2altayeb@gmail.com">ali2altayeb@gmail.com</a>.</p>
+<h2>1. Summary</h2>
+<p>Your accounting data is stored <strong>only on your device</strong> and is never sent to the Developer. To manage subscriptions and deliver messages, the App connects to a licensing server operated by the Developer and sends limited technical information (section 5). The App contains no advertising and no analytics or tracking libraries, and the Developer does not sell your data or share it with advertisers.</p>
+<h2>2. Information stored on your device</h2>
+<ul>
+<li>The records you enter: accounts and their contact details, invoices, vouchers, transfers, products, currencies and rates, notes, and images you attach to operations.</li>
+<li>App settings (for example: print options and backup options).</li>
+<li>A local crash log (error traces only, with no accounting data). It is never sent automatically; you may share it with support yourself from the About screen.</li>
+</ul>
+<p>This data lives in the App's private storage on your device. Uninstalling the App or clearing its data deletes it.</p>
+<h2>3. Permissions</h2>
+<ul>
+<li><strong>Internet / network state:</strong> to upload backup files to Google Drive when you enable that optional feature; to check connectivity; and to sync your subscription status and receive messages from the licensing server (section 5).</li>
+<li><strong>Camera:</strong> only when you tap the barcode-scan button. Images are processed on your device to read the barcode; they are not saved or sent anywhere.</li>
+<li><strong>Notifications (Android 13+, optional):</strong> to show messages from the Developer and low-stock alerts. You can deny or revoke this permission in system settings; messages then remain available inside the App.</li>
+<li><strong>Biometrics / device credential:</strong> only if you enable App Lock. It is used locally to unlock; the App never receives your biometric data.</li>
+</ul>
+<p>The App does not request access to your contacts, location, microphone or SMS.</p>
+<h2>4. Optional Google Drive backup</h2>
+<p>If you choose "Link Google Drive account" inside the App, the App asks Google for the following scope only:</p>
+<p><code>https://www.googleapis.com/auth/drive.file</code> — "See, edit, create, and delete only the specific Google Drive files you use with this app".</p>
+<ul>
+<li>With this scope the App can access <strong>only the files it creates itself</strong> (a folder named "AccountingApp Backups" containing backup ZIP files). It cannot see your other Drive files.</li>
+<li>Backup files are uploaded <strong>directly from your device to your own Google Drive</strong>. They are not sent to the Developer or to any other party.</li>
+<li>The authorization token is kept on your device and used only to upload, list and delete the App's own backup files (old backups are removed according to the retention number you choose).</li>
+<li>You can stop at any time: unlink the account inside the App, and/or revoke access at <a href="https://myaccount.google.com/permissions">https://myaccount.google.com/permissions</a>. You can also delete the backup files from your Drive.</li>
+</ul>
+<p><strong>Google API Services User Data Policy:</strong> the App's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+<h2>5. Licensing server and subscriptions</h2>
+<p>The App connects to a licensing server operated by the Developer (hosted on Cloudflare; the connection may pass through a relay we operate that stores nothing) in order to activate and verify subscriptions, apply subscription changes, and deliver messages. This happens when you open the App and about once an hour in the background while an internet connection is available. The App sends only technical data:</p>
+<ul>
+<li>A random installation identifier and the device code shown in the App.</li>
+<li>The App version and build number.</li>
+<li>Your plan, subscription state, operations used and their limit, days remaining and expiry date.</li>
+<li>The device's clock time (to detect date tampering).</li>
+<li>A hashed hardware fingerprint (derived from the Android ID with SHA-256 and a salt; the original ID cannot be recovered), used to link a reinstall or a new device to the same subscription and to prevent trial abuse and code sharing.</li>
+<li>A random lineage identifier stored in your database and hashed fingerprints of your oldest and newest ledger entries, used only to recognise a restored backup. They do not reveal names, amounts or contents.</li>
+<li>The numbers of the messages you have read.</li>
+</ul>
+<p>The App never sends names, phone numbers, balances, invoices or any accounting content to the server. The server also sees your IP address when you connect (used for security and to limit repeated trial activations), as do the hosting providers that carry the connection.</p>
+<p>If you subscribe through the Developer (for example via WhatsApp), the Developer records your name, phone number, payment details and notes in the licensing dashboard in order to manage your subscription. The Developer can change plan limits, extend, reduce or suspend a subscription remotely (for example after non-payment, misuse or code sharing).</p>
+<h2>6. Messages and notifications</h2>
+<p>The Developer may send messages through the licensing server (updates, changes to this policy or the Terms, gifts, alerts). They appear as a dialog inside the App, are kept on your device in the Notifications screen (the latest 100), and, when the App is closed or in the background, appear as a phone notification. The dashboard records which devices received and read each message. Low-stock alerts are generated locally on your device from your own data and never leave it.</p>
+<h2>7. Sharing and exporting</h2>
+<p>When you export or share a PDF, an image, a backup file or a message (for example through WhatsApp or e-mail), the App hands the file to the Android sharing system at your request. What the receiving app does with the file is governed by that app's own policy. The App itself does not send these files anywhere.</p>
+<h2>8. Children</h2>
+<p>The App is a business tool and is not directed to children under 13.</p>
+<h2>9. Security</h2>
+<p>Your data is protected by Android's app sandbox, and backups can be encrypted with a password you choose. Instructions received from the licensing server are digitally signed and accepted only for your device; the server's management dashboard is protected by a password and a one-time code. We recommend locking your device and keeping regular backups. You are responsible for the safety of backup files that you export or upload.</p>
+<h2>10. Data retention and deletion</h2>
+<p>Local data is kept until you delete it, uninstall the App or clear its storage. Google Drive backups are kept in your own Drive until you or the App's retention setting deletes them.</p>
+<p>Licensing records on the server (device identifiers, subscription and payment history, and message delivery status) are kept while your subscription relationship exists and as long as needed to prevent abuse. You may ask us to access, correct or delete your licensing records by e-mail; deleting a device record may allow a new trial period on that device.</p>
+<h2>11. Changes to this policy</h2>
+<p>If this policy changes, the updated version will be published at this address with a new "Last updated" date.</p>
+<h2>12. Contact</h2>
+<p>Questions about this policy: <a href="mailto: ali2altayeb@gmail.com">ali2altayeb@gmail.com</a>.</p>
+</section>
+<section class="ar" lang="ar" dir="rtl"><h1>سياسة الخصوصية</h1>
+<p><em>آخر تحديث: 15 ديسمبر 2026</em></p>
+<p>توضّح هذه السياسة كيف يتعامل تطبيق <strong>المحاسب</strong> (AccountingApp، ويُسمّى «المحاسب») مع المعلومات. يطوّر التطبيق ويصونه مطوّر فرد («علي الطيب»). للتواصل: <a href="mailto: ali2altayeb@gmail.com">ali2altayeb@gmail.com</a>.</p>
+<h2>1. الخلاصة</h2>
+<p>تُخزَّن بياناتك المحاسبية <strong>على جهازك فقط</strong> ولا تُرسل إلى المطوّر. ولإدارة الاشتراكات وإيصال الرسائل يتصل التطبيق بخادم ترخيص يشغّله المطوّر ويرسل إليه معلومات تقنية محدودة (البند 5). لا يحتوي التطبيق على إعلانات ولا مكتبات تحليل أو تتبع، ولا يبيع المطوّر بياناتك ولا يشاركها مع معلنين.</p>
+<h2>2. المعلومات المخزَّنة على جهازك</h2>
+<ul>
+<li>ما تدخله من سجلات: الحسابات وبيانات التواصل بها، الفواتير، السندات، الحوالات، المنتجات، العملات وأسعارها، الملاحظات، والصور التي ترفقها بالعمليات.</li>
+<li>إعدادات التطبيق (كخيارات الطباعة والنسخ الاحتياطي).</li>
+<li>سجل أعطال محلي (آثار الأخطاء فقط دون أي بيانات محاسبية). لا يُرسَل تلقائياً، ويمكنك مشاركته مع الدعم بنفسك من شاشة «حول».</li>
+</ul>
+<p>تقع هذه البيانات في التخزين الخاص بالتطبيق على جهازك، ويؤدي حذف التطبيق أو مسح بياناته إلى حذفها.</p>
+<h2>3. الأذونات</h2>
+<ul>
+<li><strong>الإنترنت / حالة الشبكة:</strong> لرفع النسخ الاحتياطية إلى Google Drive عند تفعيلك هذه الميزة الاختيارية، وللتحقق من الاتصال، ولمزامنة حالة اشتراكك واستلام الرسائل من خادم الترخيص (البند 5).</li>
+<li><strong>الكاميرا:</strong> فقط عند ضغطك زر مسح الباركود. تُعالَج الصورة على جهازك لقراءة الباركود ولا تُحفظ ولا تُرسل لأي جهة.</li>
+<li><strong>الإشعارات (أندرويد 13 فأحدث، اختياري):</strong> لعرض رسائل المطوّر وتنبيهات المخزون المنخفض. يمكنك رفض الإذن أو سحبه من إعدادات الهاتف، وتبقى الرسائل متاحة داخل التطبيق.</li>
+<li><strong>البصمة / قفل الجهاز:</strong> فقط إن فعّلت قفل التطبيق، وتُستخدم محلياً للفتح ولا يستلم التطبيق بياناتك الحيوية.</li>
+</ul>
+<p>لا يطلب التطبيق الوصول إلى جهات الاتصال أو الموقع أو الميكروفون أو الرسائل.</p>
+<h2>4. النسخ الاحتياطي الاختياري إلى Google Drive</h2>
+<p>إذا اخترت «ربط حساب Google Drive» داخل التطبيق فإنه يطلب من Google النطاق التالي فقط:</p>
+<p><code>https://www.googleapis.com/auth/drive.file</code> — «عرض وتعديل وإنشاء وحذف ملفات Google Drive المحددة التي تستخدمها مع هذا التطبيق فقط».</p>
+<ul>
+<li>بهذا النطاق يصل التطبيق <strong>إلى الملفات التي ينشئها هو فقط</strong> (مجلد اسمه «AccountingApp Backups» فيه ملفات ZIP للنسخ الاحتياطية). ولا يرى بقية ملفاتك على Drive.</li>
+<li>تُرفع النسخ <strong>مباشرة من جهازك إلى حساب Google Drive الخاص بك</strong>، ولا تُرسل إلى المطوّر ولا إلى أي طرف آخر.</li>
+<li>يبقى رمز التفويض على جهازك ويُستخدم فقط لرفع ملفات النسخ الاحتياطي الخاصة بالتطبيق وعرضها وحذفها (تُحذف النسخ القديمة حسب العدد الذي تحدده للاحتفاظ).</li>
+<li>يمكنك التوقف في أي وقت: بفكّ الربط داخل التطبيق، و/أو بسحب الإذن من <a href="https://myaccount.google.com/permissions">https://myaccount.google.com/permissions</a>، ويمكنك أيضاً حذف ملفات النسخ من Drive.</li>
+</ul>
+<p><strong>سياسة بيانات المستخدم لخدمات Google API:</strong> يلتزم استخدام التطبيق للمعلومات الواردة من واجهات Google وتحويلها لأي تطبيق آخر بـ<a href="https://developers.google.com/terms/api-services-user-data-policy">سياسة بيانات المستخدم لخدمات Google API</a> بما فيها متطلبات «الاستخدام المحدود».</p>
+<h2>5. خادم الترخيص والاشتراكات</h2>
+<p>يتصل التطبيق بخادم ترخيص يشغّله المطوّر (مستضاف على Cloudflare، وقد يمر الاتصال عبر وسيط نشغّله لا يحفظ شيئاً) لتفعيل الاشتراكات والتحقق منها وتطبيق تغييراتها وإيصال الرسائل. يحدث ذلك عند فتحك التطبيق، وكل ساعة تقريباً بالخلفية عند توفر إنترنت. ولا يرسل التطبيق إلا بيانات تقنية:</p>
+<ul>
+<li>معرّف عشوائي للتثبيت ورمز الجهاز الظاهر بالتطبيق.</li>
+<li>إصدار التطبيق ورقم بنائه.</li>
+<li>الباقة وحالة الاشتراك وعدد العمليات المستخدمة وحدّها والأيام المتبقية وتاريخ الانتهاء.</li>
+<li>وقت ساعة الجهاز (لكشف التلاعب بالتاريخ).</li>
+<li>بصمة عتاد مُجزّأة (مشتقة من معرّف أندرويد بتجزئة SHA-256 مع ملح فلا يمكن استرجاع المعرّف الأصلي)، تُستخدم لربط التثبيت الجديد أو الجهاز الجديد بالاشتراك نفسه ومنع إساءة استعمال الفترة التجريبية ومشاركة الأكواد.</li>
+<li>معرّف سلالة عشوائي داخل قاعدة بياناتك وبصمات مُجزّأة لأقدم وأحدث القيود، لا تُستخدم إلا للتعرف على نسخة احتياطية مستعادة، ولا تكشف أسماء ولا مبالغ ولا محتوى.</li>
+<li>أرقام الرسائل التي قرأتها.</li>
+</ul>
+<p>لا يرسل التطبيق إلى الخادم أي أسماء ولا أرقام هواتف ولا أرصدة ولا فواتير ولا أي محتوى محاسبي. ويرى الخادم عنوان IP عند اتصالك (لأغراض الأمان والحد من تكرار تفعيل التجربة)، وكذلك مزوّدو الاستضافة الذين يمر عبرهم الاتصال.</p>
+<p>وإذا اشتركت عن طريق المطوّر (مثلاً عبر واتساب) فإنه يسجّل اسمك ورقم هاتفك وتفاصيل الدفع والملاحظات في لوحة الترخيص لإدارة اشتراكك. ويستطيع المطوّر تعديل حدود الباقة أو تمديد الاشتراك أو خفضه أو إيقافه عن بُعد (مثلاً عند عدم السداد أو إساءة الاستعمال أو مشاركة الأكواد).</p>
+<h2>6. الرسائل والإشعارات</h2>
+<p>قد يرسل المطوّر رسائل عبر خادم الترخيص (تحديثات، تغييرات في هذه السياسة أو الشروط، هدايا، تنبيهات). تظهر حواراً داخل التطبيق، وتُحفظ على جهازك في شاشة «الإشعارات» (آخر 100 رسالة)، وتظهر كإشعار على الهاتف إذا كان التطبيق مغلقاً أو بالخلفية. وتسجّل اللوحة أي الأجهزة استلمت كل رسالة وقرأتها. أما تنبيهات المخزون المنخفض فتُولَّد محلياً على جهازك من بياناتك ولا تغادره.</p>
+<h2>7. المشاركة والتصدير</h2>
+<p>عند تصدير أو مشاركة ملف PDF أو صورة أو نسخة احتياطية أو رسالة (مثل واتساب أو البريد) يسلّم التطبيق الملف إلى نظام المشاركة في أندرويد بطلب منك، وما يفعله التطبيق المستلم بالملف يخضع لسياسته هو. أما التطبيق نفسه فلا يرسل هذه الملفات إلى أي جهة.</p>
+<h2>8. الأطفال</h2>
+<p>التطبيق أداة عمل وليس موجّهاً للأطفال دون 13 عاماً.</p>
+<h2>9. الأمان</h2>
+<p>تحمي بياناتك بيئةُ العزل الخاصة بتطبيقات أندرويد، ويمكن تشفير النسخ الاحتياطية بكلمة مرور تختارها. وتُوقَّع تعليمات خادم الترخيص رقمياً ولا تُقبل إلا لجهازك، وتُحمى لوحة إدارة الخادم بكلمة مرور ورمز تحقق. ننصح بقفل جهازك وأخذ نسخ احتياطية منتظمة. وأنت المسؤول عن سلامة ملفات النسخ التي تصدّرها أو ترفعها.</p>
+<h2>10. الاحتفاظ بالبيانات وحذفها</h2>
+<p>تبقى البيانات المحلية حتى تحذفها أو تحذف التطبيق أو تمسح تخزينه. وتبقى نسخ Google Drive في حسابك حتى تحذفها أنت أو يحذفها إعداد الاحتفاظ بالتطبيق.</p>
+<p>وتبقى سجلات الترخيص على الخادم (معرّفات الجهاز، وسجل الاشتراكات والمدفوعات، وحالة وصول الرسائل) ما دامت علاقة الاشتراك قائمة وللمدة اللازمة لمنع إساءة الاستعمال. ويمكنك مراسلتنا لطلب الاطلاع على سجلاتك أو تصحيحها أو حذفها؛ وقد يتيح حذف سجل الجهاز فترة تجريبية جديدة عليه.</p>
+<h2>11. تعديل هذه السياسة</h2>
+<p>إذا تغيّرت هذه السياسة فستُنشر النسخة المحدّثة على هذا العنوان بتاريخ «آخر تحديث» جديد.</p>
+<h2>12. التواصل</h2>
+<p>للاستفسار عن هذه السياسة: <a href="mailto: ali2altayeb@gmail.com">ali2altayeb@gmail.com</a>.</p>
+</section>
+<footer>© 2026 AccountingApp. Contact / للتواصل: <a href="mailto:ali2altayeb@gmail.com">ali2altayeb@gmail.com</a></footer>
+</body>
+</html>
