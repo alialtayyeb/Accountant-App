@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حسابات محلّك في هاتفك، وتعمل بلا إنترنت</title>
+<meta name="description" content="تطبيق محاسبة عربي للتاجر الصغير: فواتير، ديون مع تذكير واتساب، مخزون وباركود، مصارفة. بياناتك على هاتفك. ابدأ مجاناً.">
+<meta property="og:title" content="حسابات محلّك في هاتفك، وتعمل بلا إنترنت">
+<meta property="og:description" content="فواتير وديون ومخزون ومصارفة بالعربية. بياناتك عندك أنت. ابدأ مجاناً.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0F2147">
+<link rel="icon" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<!-- للمعاينة بفيسبوك: ارفع preview.jpg (1200×630) بجانب الصفحة ثم أضف السطر التالي بعنوان موقعك الحقيقي:
+<meta property="og:image" content="https://موقعك.vercel.app/preview.jpg"> -->
+<style>
+:root{--ink:#0F2147;--ink2:#1B3568;--paper:#F2F5FB;--rule:#D3DDF0;--red:#E0373F;--green:#0F9D63;--green2:#0B7F50;--brass:#F0B429;--text:#13213f;--sub:#52627f;--wa:#DCF8C6}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--text);font:17px/1.8 "Segoe UI","Noto Sans Arabic",Tahoma,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--green);color:#fff;text-decoration:none;border:0;border-radius:14px;padding:14px 26px;font-weight:800;font-size:18px;box-shadow:0 6px 0 var(--green2);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(2px);box-shadow:0 4px 0 var(--green2)}.btn:active{transform:translateY(6px);box-shadow:0 0 0 var(--green2)}
+.btn.alt{background:#fff;color:var(--ink);box-shadow:0 6px 0 var(--rule);border:2px solid var(--ink)}
+.btn.alt:hover{box-shadow:0 4px 0 var(--rule)}
+.btn.sm{padding:9px 16px;font-size:15px;box-shadow:0 4px 0 var(--green2)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
+.logo{font-weight:900;font-size:20px;color:var(--ink);display:flex;align-items:center;gap:8px}
+.logo img.mark{width:34px;height:34px;border-radius:10px;object-fit:cover}
+.logo i{width:30px;height:30px;border-radius:9px;background:var(--ink);color:var(--brass);display:grid;place-items:center;font-style:normal;font-size:17px}
+
+/* الهيكل: ورقة دفتر محاسبي بخطوط وهامش أحمر */
+.ledger{background-color:var(--paper);background-image:linear-gradient(to left,transparent 0 58px,var(--red) 58px 60px,transparent 60px),repeating-linear-gradient(to bottom,transparent 0 35px,var(--rule) 35px 36px)}
+.hero{padding:10px 0 60px}
+.hero .wrap{padding-inline-start:80px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center}
+h1{font-size:clamp(34px,6.4vw,62px);line-height:1.22;margin:8px 0 14px;font-weight:900;color:var(--ink);letter-spacing:0}
+.lead{font-size:20px;color:var(--sub);max-width:520px;margin:0 0 22px}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.proof{display:flex;gap:18px;flex-wrap:wrap;color:var(--sub);font-size:15px;margin:0;padding:0;list-style:none}
+.proof li::before{content:"✓";color:var(--green);font-weight:900;margin-inline-end:6px}
+
+/* الهاتف التفاعلي */
+.stage{position:relative;display:grid;place-items:center;padding:10px 0}
+.phone{width:290px;height:560px;border-radius:42px;background:#0a1226;padding:11px;box-shadow:0 30px 60px -20px rgba(15,33,71,.55),0 0 0 2px #26345c inset;transform:rotate(-2.5deg);animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(40px) rotate(-6deg)}}
+.screen{height:100%;border-radius:32px;background:#fff;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.bar{background:var(--ink);color:#fff;padding:16px 16px 12px;font-weight:800;font-size:16px;display:flex;justify-content:space-between;align-items:center}
+.bar small{font-weight:500;color:#9fb2dd;font-size:12px}
+.tabs{display:flex;border-top:1px solid var(--rule);background:#fff;margin-top:auto}
+.tabs button{flex:1;border:0;background:none;padding:10px 0 12px;color:#7d8cab;font-size:13px;font-weight:700;display:grid;gap:2px;justify-items:center}
+.tabs button span{font-size:19px;line-height:1}
+.tabs button[aria-selected=true]{color:var(--ink);box-shadow:inset 0 3px 0 var(--green)}
+.pane{display:none;padding:12px;overflow:auto;flex:1}.pane.on{display:block}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px dashed var(--rule)}
+.row b{display:block;font-size:15px;color:var(--ink)}.row small{color:var(--sub);font-size:12px}
+.amt{font-weight:900;font-variant-numeric:tabular-nums;color:var(--red);font-size:15px;white-space:nowrap}
+.mini{border:0;background:var(--wa);color:#0b6b3a;border-radius:10px;padding:6px 10px;font-size:12px;font-weight:800}
+.mini.done{background:#e6e9f1;color:#6b7896}
+.sum{display:flex;justify-content:space-between;background:var(--paper);border-radius:12px;padding:10px 12px;margin-bottom:6px;font-weight:800;color:var(--ink);font-size:14px}
+.bubble{position:absolute;inset-inline:10px;bottom:74px;background:var(--wa);color:#10351f;border-radius:14px 14px 4px 14px;padding:10px 12px;font-size:13px;line-height:1.6;box-shadow:0 10px 24px -8px rgba(0,0,0,.35);transform:translateY(30px);opacity:0;pointer-events:none;transition:.35s}
+.bubble.show{transform:none;opacity:1}.bubble em{display:block;font-style:normal;color:#2f8f5a;font-size:11px;margin-top:4px;text-align:start}
+.field{display:grid;gap:4px;margin-bottom:10px;font-size:13px;color:var(--sub);font-weight:700}
+.field input{width:100%;border:2px solid var(--rule);border-radius:12px;padding:10px 12px;font:inherit;font-size:18px;font-weight:800;color:var(--ink);direction:ltr;text-align:end}
+.field input:focus{border-color:var(--green);outline:0}
+.result{background:var(--ink);color:#fff;border-radius:16px;padding:14px;text-align:center}
+.result b{display:block;font-size:28px;color:var(--brass);font-variant-numeric:tabular-nums}.result small{color:#9fb2dd}
+.bar2{height:8px;border-radius:6px;background:var(--rule);overflow:hidden;margin-top:5px}.bar2 i{display:block;height:100%;background:var(--green);border-radius:6px}
+.bar2.low i{background:var(--red)}
+.low-tag{color:var(--red);font-size:11px;font-weight:800}
+.scan{position:relative;height:96px;border-radius:14px;background:#0a1226;margin-bottom:10px;overflow:hidden;display:grid;place-items:center;color:#9fb2dd;font-size:13px}
+.scan::after{content:"";position:absolute;inset-inline:10px;height:3px;background:var(--red);box-shadow:0 0 14px var(--red);top:10px;opacity:0}
+.scan.go::after{opacity:1;animation:sweep 1.1s ease-in-out 1}
+@keyframes sweep{0%{top:10px}50%{top:80px}100%{top:10px}}
+.flash{animation:flash 1.2s}@keyframes flash{from{background:#fff3c4}}
+.hint{position:absolute;inset-inline-start:-6px;top:46%;background:var(--brass);color:var(--ink);font-weight:800;font-size:13px;padding:6px 12px;border-radius:12px;transform:rotate(-4deg);box-shadow:0 6px 14px rgba(0,0,0,.18)}
+
+/* أقسام */
+section{padding:64px 0}h2{font-size:clamp(26px,4.6vw,40px);line-height:1.3;margin:0 0 10px;font-weight:900;color:var(--ink)}
+.sec-sub{color:var(--sub);margin:0 0 30px;max-width:640px;font-size:18px}
+.rows{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
+.item{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--rule);align-items:flex-start}
+.item .ic{flex:none;width:46px;height:46px;border-radius:14px;background:var(--ink);display:grid;place-items:center;font-size:22px}
+.item h3{margin:0 0 2px;font-size:18px;color:var(--ink)}.item p{margin:0;color:var(--sub);font-size:15.5px}
+.dark{background:var(--ink);color:#fff}.dark h2{color:#fff}.dark .sec-sub{color:#aebddf}
+.toggle{display:inline-flex;background:#0a1735;border-radius:14px;padding:4px;margin-bottom:24px}
+.toggle button{border:0;background:none;color:#aebddf;padding:8px 20px;border-radius:11px;font-weight:800}
+.toggle button[aria-pressed=true]{background:var(--brass);color:var(--ink)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.plan{background:#142a58;border:2px solid #2a4380;border-radius:22px;padding:22px;position:relative;display:flex;flex-direction:column}
+.plan.free{border-color:var(--green);background:#0f3a4a}
+.plan h3{margin:0;font-size:20px}.plan .p{font-size:40px;font-weight:900;color:var(--brass);line-height:1.2;margin:8px 0 0;font-variant-numeric:tabular-nums}
+.plan .u{color:#aebddf;font-size:14px;margin-bottom:12px}.plan p{margin:0 0 18px;color:#c9d6f2;font-size:15px;flex:1}
+.plan .tagf{position:absolute;top:-13px;inset-inline-start:18px;background:var(--green);color:#fff;font-size:13px;font-weight:800;border-radius:10px;padding:2px 12px}
+.plan .btn{box-shadow:none;width:100%;font-size:16px}.plan .btn.alt{background:transparent;color:#fff;border-color:#4b66a8}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+.step{border-top:4px solid var(--ink);padding-top:14px}.step::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--brass);color:var(--ink);font-weight:900;margin-bottom:6px}
+.step h3{margin:0 0 4px;font-size:19px;color:var(--ink)}.step p{margin:0;color:var(--sub);font-size:15.5px}
+.dlbox{margin-top:28px;background:#fff;border:2px solid var(--ink);border-radius:22px;padding:22px;display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.dlbox .meta{color:var(--sub);font-size:14px;max-width:520px;word-break:break-all}
+.hash{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.dlbox>div{min-width:0}
+.hash code{display:block;max-width:100%;background:var(--paper);padding:4px 8px;border-radius:8px;font-size:12px;direction:ltr;text-align:left;overflow-wrap:anywhere;word-break:break-all;white-space:normal}
+.hash button{border:2px solid var(--ink);background:#fff;border-radius:9px;padding:2px 10px;font-weight:800;font-size:13px}
+details{border-bottom:1px solid var(--rule);padding:14px 0}summary{cursor:pointer;font-weight:800;font-size:18px;color:var(--ink);list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::after{content:"+";font-size:24px;line-height:1;color:var(--green);transition:transform .2s}details[open] summary::after{transform:rotate(45deg)}
+details p{margin:8px 0 0;color:var(--sub)}
+.final{text-align:center;padding:70px 0;background:var(--brass)}.final h2{color:var(--ink)}.final p{color:#4a3a06;margin:0 0 22px;font-size:19px}
+.final .btn{background:var(--ink);box-shadow:0 6px 0 #050d22}
+footer{background:var(--ink);color:#aebddf;padding:26px 0 90px;font-size:14px;text-align:center}footer a{margin:0 10px;color:#fff}
+.sticky{position:fixed;inset-inline:0;bottom:0;background:#fff;border-top:2px solid var(--ink);padding:10px 14px;display:none;justify-content:space-between;align-items:center;gap:10px;z-index:9;transform:translateY(110%);transition:transform .3s}
+.sticky.on{transform:none}.sticky b{color:var(--ink);font-size:15px}
+.wa{position:fixed;inset-inline-start:14px;bottom:78px;width:54px;height:54px;border-radius:50%;background:#25D366;display:none;place-items:center;font-size:28px;text-decoration:none;box-shadow:0 8px 20px rgba(0,0,0,.3);z-index:8}
+@media (max-width:860px){
+ .hero .wrap{grid-template-columns:1fr}.stage{order:2}.rows{grid-template-columns:1fr}.steps{grid-template-columns:1fr}
+ .sticky{display:flex}.wa{display:grid}.ledger{background-image:linear-gradient(to left,transparent 0 26px,var(--red) 26px 28px,transparent 28px),repeating-linear-gradient(to bottom,transparent 0 35px,var(--rule) 35px 36px)}
+ .hint{display:none}section{padding:48px 0}.hero .wrap{padding-inline-start:46px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="ledger hero" id="top">
+<div class="wrap" style="display:block;padding-bottom:0"><nav><span class="logo"><img class="mark" src="logo.png" alt="" width="34" height="34" onerror="this.replaceWith(Object.assign(document.createElement('i'),{textContent:'₪'}))"><span class="app-name">تطبيق المحاسبة</span></span><a class="btn sm" href="#download">حمّل مجاناً</a></nav></div>
+<div class="wrap">
+<div>
+<h1>حسابات محلّك كلها في هاتفك، حتى بلا إنترنت</h1>
+<p class="lead">فواتير البيع والشراء، ديون العملاء مع تذكير واتساب، المخزون والباركود، والمصارفة بين العملات. بالعربية وبياناتك عندك أنت.</p>
+<div class="cta"><a class="btn" href="#download" id="heroCta">حمّل مجاناً</a><button class="btn alt" id="replay" type="button">شاهد تذكير الدين</button></div>
+<ul class="proof"><li>مجاني للبدء</li><li>بلا تسجيل حساب</li><li>بياناتك لا تغادر هاتفك</li></ul>
+</div>
+
+<div class="stage" aria-label="عرض تفاعلي للتطبيق">
+<div class="phone"><div class="screen">
+ <div class="bar"><span id="title">ديون العملاء</span><small>بيانات تجريبية</small></div>
+
+ <div class="pane on" id="p-debts">
+  <div class="sum"><span>إجمالي الديون</span><span id="total" class="amt">0</span></div>
+  <div id="debtList"></div>
+ </div>
+
+ <div class="pane" id="p-stock">
+  <div class="scan" id="scan">وجّه الكاميرا نحو الباركود</div>
+  <button class="mini" id="scanBtn" style="width:100%;padding:9px;margin-bottom:6px;font-size:13px" type="button">📷 امسح باركود</button>
+  <div id="stockList"></div>
+ </div>
+
+ <div class="pane" id="p-fx">
+  <label class="field">المبلغ بالريال السعودي<input id="usd" type="number" inputmode="decimal" value="100" min="0"></label>
+  <label class="field">سعر الصرف (تحدده أنت، مثال)<input id="rate" type="number" inputmode="decimal" value="140" min="0"></label>
+  <div class="result"><small>يساوي بالريال اليمني</small><b id="yer">14,000</b><small>وتُسجَّل المصارفة بالقيدين تلقائياً</small></div>
+ </div>
+
+ <div class="bubble" id="bubble"><span id="msg"></span><em>✓✓ أُرسلت عبر واتساب</em></div>
+
+ <div class="tabs" role="tablist">
+  <button role="tab" aria-selected="true" data-tab="debts"><span>👥</span>الديون</button>
+  <button role="tab" aria-selected="false" data-tab="stock"><span>📦</span>المخزون</button>
+  <button role="tab" aria-selected="false" data-tab="fx"><span>💱</span>المصارفة</button>
+ </div>
+</div></div>
+<span class="hint">جرّبها بنفسك</span>
+</div>
+</div>
+</div>
+
+<section id="features"><div class="wrap">
+<h2>كل ما يلزم دفترك اليومي</h2>
+<p class="sec-sub">رتّبناها كما تُكتب في الدفتر: سطر لكل شيء تحتاجه.</p>
+<div class="rows">
+<div class="item"><div class="ic">📶</div><div><h3>يعمل بلا إنترنت</h3><p>سجّل وراجع في أي مكان. الاتصال لا يلزم إلا لتفعيل الاشتراك واستلام الرسائل.</p></div></div>
+<div class="item"><div class="ic">🔒</div><div><h3>بياناتك على هاتفك</h3><p>الفواتير وأسماء العملاء لا تُرفع إلى خوادمنا، ويمكنك قفل التطبيق بالبصمة.</p></div></div>
+<div class="item"><div class="ic">🧾</div><div><h3>فواتير وسندات وكشف حساب</h3><p>بيع وشراء وقبض وصرف، مع كشف حساب لكل عميل ومورّد بطباعة أو PDF.</p></div></div>
+<div class="item"><div class="ic">💬</div><div><h3>تذكير ديون بواتساب</h3><p>اعرف من عليه دين ومنذ كم يوماً، وأرسل له التذكير بضغطة.</p></div></div>
+<div class="item"><div class="ic">📦</div><div><h3>مخزون وباركود</h3><p>وحدات متعددة، دفعات وصلاحية، تنبيه عند نقص الصنف، ومسح بالكاميرا.</p></div></div>
+<div class="item"><div class="ic">💱</div><div><h3>عملات ومصارفة</h3><p>تعامل بأكثر من عملة، وسجّل المصارفة بسعر الصرف الذي تحدده.</p></div></div>
+<div class="item"><div class="ic">☁️</div><div><h3>نسخ احتياطي مشفّر</h3><p>احفظ نسخة بكلمة مرور أو على Drive الخاص بك، واستعدها على أي هاتف.</p></div></div>
+<div class="item"><div class="ic">🇾🇪</div><div><h3>عربي بالكامل</h3><p>واجهة من اليمين لليسار وتقارير واضحة لا تحتاج خبرة محاسبية.</p></div></div>
+</div></div></section>
+
+<section class="dark" id="plans"><div class="wrap">
+<h2>ابدأ مجاناً، وترقَّ حين يكبر عملك</h2>
+<p class="sec-sub">الباقة المجانية دائمة. لا تُفرض عليك باقة تلقائياً.</p>
+<div class="toggle" role="group" aria-label="العملة"><button type="button" aria-pressed="false" data-cur="usd">دولار</button><button type="button" aria-pressed="true" data-cur="yer">ريال يمني</button></div>
+<div class="plans" id="planGrid"></div>
+</div></section>
+
+<section id="download"><div class="wrap">
+<h2>ثلاث خطوات وتبدأ</h2>
+<p class="sec-sub">التطبيق يُوزَّع من هذه الصفحة وليس من متجر Google Play.</p>
+<div class="steps">
+<div class="step"><h3>حمّل الملف</h3><p>اضغط «تنزيل التطبيق» أدناه.</p></div>
+<div class="step"><h3>اسمح بالتثبيت</h3><p>عندما يسأل أندرويد، فعّل «السماح من هذا المصدر» ثم اضغط تثبيت.</p></div>
+<div class="step"><h3>سجّل أول فاتورة</h3><p>كل شيء جاهز بالعربية. لا حساب ولا بريد.</p></div>
+</div>
+<div class="dlbox">
+<div><b style="font-size:20px;color:var(--ink)">تنزيل <span class="app-name">تطبيق المحاسبة</span></b><div class="meta" id="ver"></div><div class="hash" id="hash" hidden><span>بصمة الملف:</span><code id="hv"></code><button type="button" id="copyHash">نسخ</button></div></div>
+<div class="cta" id="dlButtons" style="margin:0"></div>
+</div>
+<noscript><p>فعّل جافاسكربت لعرض روابط التنزيل.</p></noscript>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<h2>أسئلة قبل أن تبدأ</h2>
+<details><summary>هل بياناتي آمنة؟</summary><p>فواتيرك وعملاؤك ومخزونك تبقى على هاتفك ولا تُرسَل إلينا. يتصل التطبيق بخادمنا لمعلومات تقنية فقط لتفعيل الاشتراك. التفاصيل في <a href="privacy-policy.html"><u>سياسة الخصوصية</u></a>.</p></details>
+<details><summary>هل يعمل بدون إنترنت؟</summary><p>نعم. الحسابات والمخزون كلها تعمل دون إنترنت. تحتاج اتصالاً من وقت لآخر ليتحقق التطبيق من اشتراكك ويستلم الرسائل.</p></details>
+<details><summary>لماذا يظهر تحذير عند التثبيت؟</summary><p>لأن التطبيق من خارج متجر Google Play، وهذا التحذير يظهر لأي تطبيق كذلك. حمّله من هذه الصفحة فقط، وقارن بصمة الملف بالمعروضة أعلاه.</p></details>
+<details><summary>كيف أشترك في باقة مدفوعة؟</summary><p>اضغط «اشترك» على الباقة، فتصلنا رسالتك على واتساب، وبعد الدفع نفعّل اشتراكك على جهازك.</p></details>
+<details><summary>ماذا لو غيّرت هاتفي أو فُقد؟</summary><p>خذ نسخة احتياطية (على Drive أو ملف)، ثبّت التطبيق على الهاتف الجديد ثم استعدها بما فيها إعداداتك ومظهرك. وراسلنا لنفعّل اشتراكك على الجهاز الجديد.</p></details>
+</div></section>
+
+<div class="final"><div class="wrap"><h2>جرّبه على محلّك اليوم</h2><p>أول فاتورة تأخذ دقيقة. والباقة المجانية لا تنتهي.</p><a class="btn" href="#download">حمّل مجاناً</a></div></div>
+
+<footer><div class="wrap"><a href="privacy-policy.html">سياسة الخصوصية</a><a href="terms-of-service.html">شروط الاستخدام</a><a id="waFoot" href="#" target="_blank" rel="noopener">واتساب</a><div style="margin-top:10px">© <span id="yr"></span> <span class="app-name">تطبيق المحاسبة</span></div></div></footer>
+
+<div class="sticky" id="sticky"><b>ابدأ مجاناً بلا تسجيل</b><a class="btn sm" href="#download">حمّل</a></div>
+<a class="wa" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="واتساب">💬</a>
+
+<script>
+// ===== إعدادات يعدّلها المالك فقط =====
+const APP = {
+  name: 'المحاسب',
+  version: '1.0',
+  sizeMB: '6.13',        // مثال '18'
+  sha256: '9531eb2074f68053d2660e8936083f76f38057da438be6b53d0e5a33764be77f',        // بصمة ملف APK ليتحقق المستخدم من سلامته
+  downloads: [
+    { label: 'تنزيل التطبيق', url: 'download/TheAccountant.apk' },    // ملف الـAPK بجانب الصفحة (سمّه app.apk أو غيّر الاسم هنا)
+    { label: 'رابط احتياطي', url: '' }           // اتركه فارغاً لإخفائه
+  ],
+  whatsapp: '967771246646',
+  plans: [
+    { name: 'مجاني', usd: 0, yer: 0, note: '50 عملية شهرياً. للتجربة وللمحل الصغير.', free: true },
+    { name: 'الأساسي', usd: 4, yer: 2000, note: 'حدود أعلى للعمليات. التفاصيل داخل التطبيق.' },
+    { name: 'الاحترافي', usd: 9, yer: 4750, note: 'للمحل النشط يومياً. التفاصيل داخل التطبيق.' },
+    { name: 'الأعمال', usd: 15, yer: 8000, note: 'لأكثر من نشاط ومعاملات كثيرة. التفاصيل داخل التطبيق.' }
+  ]
+};
+// ===================================
+const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const fmt = n => Number(n || 0).toLocaleString('en-US');
+const src = new URLSearchParams(location.search).get('utm_source') || '';
+const wa = text => 'https://wa.me/' + APP.whatsapp + '?text=' + encodeURIComponent(text + (src ? ' (المصدر: ' + src + ')' : ''));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+$$('.app-name').forEach(e => e.textContent = APP.name);
+$('#yr').textContent = new Date().getFullYear();
+$('#waFoot').href = $('#waFloat').href = wa('مرحباً، أريد الاستفسار عن ' + APP.name);
+
+// ---- الديون
+const debts = [
+  { n: 'أبو خالد', a: 180000, d: 21 }, { n: 'محلات السلام', a: 95500, d: 9 }, { n: 'علي الحداد', a: 42000, d: 3 }
+];
+$('#total').textContent = fmt(debts.reduce((s, x) => s + x.a, 0));
+$('#debtList').innerHTML = debts.map((x, i) => '<div class="row"><div><b>' + x.n + '</b><small>منذ ' + x.d + ' يوماً</small></div><div style="text-align:end"><span class="amt">' + fmt(x.a) + '</span><br><button class="mini" data-i="' + i + '" type="button">💬 تذكير</button></div></div>').join('');
+let hideT;
+function remind(i) {
+  const x = debts[i];
+  $('#msg').textContent = 'السلام عليكم ' + x.n + '، نذكّركم بالمبلغ المستحق ' + fmt(x.a) + ' ريال منذ ' + x.d + ' يوماً. شاكرين تعاونكم.';
+  const b = $('#bubble'); b.classList.add('show');
+  $$('#debtList .mini').forEach((m, k) => { m.classList.toggle('done', k === i); m.textContent = k === i ? '✓ أُرسل' : '💬 تذكير'; });
+  clearTimeout(hideT); hideT = setTimeout(() => b.classList.remove('show'), 4200);
+}
+$('#debtList').addEventListener('click', e => { const m = e.target.closest('.mini'); if (m) remind(+m.dataset.i); });
+$('#replay').addEventListener('click', () => { select('debts'); remind(0); $('.stage').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); });
+
+// ---- المخزون
+const stock = [{ n: 'أرز بسمتي 5 كغ', q: 42, max: 60 }, { n: 'سكر 1 كغ', q: 6, max: 60 }, { n: 'زيت 1.5 ل', q: 18, max: 60 }];
+function drawStock() {
+  $('#stockList').innerHTML = stock.map(s => { const low = s.q <= 8; return '<div class="row' + (s.fresh ? ' flash' : '') + '"><div style="flex:1"><b>' + s.n + '</b><div class="bar2' + (low ? ' low' : '') + '"><i style="width:' + Math.min(100, s.q / s.max * 100) + '%"></i></div></div><div style="text-align:end"><span class="amt" style="color:var(--ink)">' + s.q + '</span>' + (low ? '<br><span class="low-tag">ينقص!</span>' : '') + '</div></div>'; }).join('');
+  stock.forEach(s => delete s.fresh);
+}
+drawStock();
+let scanning = false;
+$('#scanBtn').addEventListener('click', () => {
+  if (scanning) return; scanning = true;
+  const sc = $('#scan'); sc.classList.add('go'); sc.textContent = 'جارٍ المسح…';
+  setTimeout(() => { sc.classList.remove('go'); sc.textContent = 'تم: حليب 1 ل'; stock.unshift({ n: 'حليب 1 ل', q: 24, max: 60, fresh: true }); if (stock.length > 4) stock.pop(); drawStock(); scanning = false; }, reduce ? 100 : 1150);
+});
+
+// ---- المصارفة
+const calc = () => { $('#yer').textContent = fmt((+$('#usd').value || 0) * (+$('#rate').value || 0)); };
+$('#usd').addEventListener('input', calc); $('#rate').addEventListener('input', calc); calc();
+
+// ---- التبويبات
+const titles = { debts: 'ديون العملاء', stock: 'المخزون', fx: 'المصارفة' };
+function select(k) {
+  $$('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === k));
+  $$('.pane').forEach(p => p.classList.toggle('on', p.id === 'p-' + k));
+  $('#title').textContent = titles[k]; $('#bubble').classList.remove('show');
+}
+$$('.tabs button').forEach(b => b.addEventListener('click', () => select(b.dataset.tab)));
+$('.hint').addEventListener('click', e => e.currentTarget.remove());
+if (!reduce) setTimeout(() => remind(0), 1500);   // اللحظة الوحيدة المتحرّكة ذاتياً: يرى الزائر القيمة قبل أن يلمس شيئاً
+
+// ---- الباقات
+let cur = 'yer';
+function drawPlans() {
+  $('#planGrid').innerHTML = APP.plans.map(p => {
+    const price = p.free ? 'مجاني' : fmt(cur === 'usd' ? p.usd : p.yer);
+    const unit = p.free ? 'دائماً' : (cur === 'usd' ? 'دولار / شهر' : 'ريال يمني / شهر');
+    const btn = p.free ? '<a class="btn" href="#download">ابدأ مجاناً</a>'
+      : '<a class="btn alt" target="_blank" rel="noopener" href="' + wa('أريد الاشتراك في باقة ' + p.name) + '">اشترك عبر واتساب</a>';
+    return '<div class="plan' + (p.free ? ' free' : '') + '">' + (p.free ? '<span class="tagf">البداية</span>' : '') + '<h3>' + p.name + '</h3><div class="p">' + price + '</div><div class="u">' + unit + '</div><p>' + p.note + '</p>' + btn + '</div>';
+  }).join('');
+}
+$$('.toggle button').forEach(b => b.addEventListener('click', () => { cur = b.dataset.cur; $$('.toggle button').forEach(x => x.setAttribute('aria-pressed', x === b)); drawPlans(); }));
+drawPlans();
+
+// ---- التنزيل
+$('#dlButtons').innerHTML = APP.downloads.filter(d => d.url).map((d, i) => '<a class="btn' + (i ? ' alt' : '') + '" href="' + d.url + '" download rel="noopener">⬇ ' + d.label + '</a>').join('');
+$('#ver').textContent = 'الإصدار ' + APP.version + (APP.sizeMB ? ' · نحو ' + APP.sizeMB + ' ميغابايت' : '') + ' · أندرويد 6 فأحدث';
+if (APP.sha256) { $('#hash').hidden = false; $('#hv').textContent = APP.sha256; $('#copyHash').onclick = function () { navigator.clipboard && navigator.clipboard.writeText(APP.sha256); this.textContent = 'تم النسخ'; }; }
+
+// ---- شريط التنزيل الثابت بالجوال: يظهر بعد تجاوز زر الهيرو
+new IntersectionObserver(es => $('#sticky').classList.toggle('on', !es[0].isIntersecting), { threshold: 0 }).observe($('#heroCta'));
+</script>
+</body>
+</html>
