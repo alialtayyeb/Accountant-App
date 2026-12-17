@@ -14,9 +14,14 @@
 <!-- للمعاينة بفيسبوك: ارفع preview.jpg (1200×630) بجانب الصفحة ثم أضف السطر التالي بعنوان موقعك الحقيقي:
 <meta property="og:image" content="https://موقعك.vercel.app/preview.jpg"> -->
 <style>
+/* خط تجوال: ضع ملفات TTF الأربعة بمجلد fonts بجانب الصفحة. بدونها يُستعمل خط النظام تلقائياً */
+@font-face{font-family:'Tajawal';src:local('Tajawal Regular'),url('fonts/Tajawal-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Tajawal';src:local('Tajawal Bold'),url('fonts/Tajawal-Bold.ttf') format('truetype');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Tajawal';src:local('Tajawal ExtraBold'),url('fonts/Tajawal-ExtraBold.ttf') format('truetype');font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:'Tajawal';src:local('Tajawal Black'),url('fonts/Tajawal-Black.ttf') format('truetype');font-weight:900;font-style:normal;font-display:swap}
 :root{--ink:#0F2147;--ink2:#1B3568;--paper:#F2F5FB;--rule:#D3DDF0;--red:#E0373F;--green:#0F9D63;--green2:#0B7F50;--brass:#F0B429;--text:#13213f;--sub:#52627f;--wa:#DCF8C6}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--text);font:17px/1.8 "Segoe UI","Noto Sans Arabic",Tahoma,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--paper);color:var(--text);font:18px/1.9 "Tajawal","Segoe UI","Noto Sans Arabic",Tahoma,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}button{font:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
@@ -223,8 +228,8 @@ footer{background:var(--ink);color:#aebddf;padding:26px 0 90px;font-size:14px;te
 const APP = {
   name: 'المحاسب',
   version: '1.0',
-  sizeMB: '6.13',        // مثال '18'
-  sha256: '',        // بصمة ملف APK ليتحقق المستخدم من سلامته
+  sizeMB: '6.3',        // مثال '18'
+  sha256: '38cc4918045846aaf64b921827e56360225081c0840582fe70ca80c29c73fd31',        // بصمة ملف APK ليتحقق المستخدم من سلامته
   downloads: [
     { label: 'تنزيل التطبيق', url: 'download/TheAccountant.apk' },    // ملف الـAPK بجانب الصفحة (سمّه app.apk أو غيّر الاسم هنا)
     { label: 'رابط احتياطي', url: '' }           // اتركه فارغاً لإخفائه
